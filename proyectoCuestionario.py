@@ -1,57 +1,28 @@
-def cargar_preguntas():
-    preguntas = [
-        {
-            "pregunta": "¿Qué función se utiliza para mostrar algo por pantalla en Python?",
-            "opciones": ["A. show()", "B. print()", "C. display()", "D. write()"],
-            "respuesta_correcta": "B"
-        },
-        {
-            "pregunta": "¿Cuál de estas opciones crea correctamente una variable?",
-            "opciones": ["A. int edad = 20", "B. variable edad = 20", "C. edad = 20", "D. edad := int 20"],
-            "respuesta_correcta": "C"
-        },
-        {
-            "pregunta": '¿Qué tipo de dato es "Hola"?',
-            "opciones": ["A. int", "B. float", "C. bool", "D. string"],
-            "respuesta_correcta": "D"
-        },
-        {
-            "pregunta": "¿Qué símbolo se utiliza para hacer una comparación de igualdad?",
-            "opciones": ["A. =", "B. ===", "C. !=", "D. =="],
-            "respuesta_correcta": "D"
-        },
-        {
-            "pregunta": "¿Qué palabra se utiliza para crear una condición en Python?",
-            "opciones": ["A. if", "B. when", "C. condition", "D. check"],
-            "respuesta_correcta": "A"
-        },
-        {
-            "pregunta": "¿Qué resultado produce 10 % 3?",
-            "opciones": ["A. 3", "B. 1", "C. 0", "D. 3.33"],
-            "respuesta_correcta": "B"
-        },
-        {
-            "pregunta": "¿Cuál de estos valores es de tipo booleano?",
-            "opciones": ["A. True", "B. 1", "C. 'false'", "D. boolean"],
-            "respuesta_correcta": "A"
-        },
-        {
-            "pregunta": "¿Qué hace input()?",
-            "opciones": ["A. Muestra un mensaje por pantalla", "B. Permite recibir información del usuario", "C. Crea una variable automáticamente", "D. Cierra el programa"],
-            "respuesta_correcta": "B"
-        },
-        {
-            "pregunta": "¿Qué resultado produce este código? x=5 y=3 print(x + y)",
-            "opciones": ["A. 2", "B. 8", "C. 15", "D. 53"],
-            "respuesta_correcta": "B"
-        },
-        {
-            "pregunta": '¿Qué resultado produce este código? edad = 20 if edad >= 18:print("Mayor de edad") else:print("Menor de edad")',
-            "opciones": ["A. 20", "B. Menos de edad", "C. Mayor de edad", "D. No muestra nada"],
-            "respuesta_correcta": "C"
-        }
-    ]
-    return preguntas
+import json
+import os
+import time
+
+
+
+def elegir_tema():
+    print("Elige un tema:\n")
+    print("1. Python")
+    print("2. Peliculas")
+    print("3. Videojuegos\n")
+
+    opcion = input("Tema: ")
+
+    if opcion == "1":
+        return "preguntas/python.json", "ranking_python.json", "Python"
+    elif opcion == "2":
+        return "preguntas/peliculas.json", "ranking_peliculas.json", "Peliculas"
+    elif opcion == "3":
+        return "preguntas/videojuegos.json", "ranking_videojuegos.json", "Videojuegos"
+    
+def cargar_preguntas(archivo):
+    with open(archivo, "r", encoding="utf-8") as f:
+        return json.load(f)
+    
     
 
 def mostrar_pregunta(p):
@@ -69,49 +40,115 @@ def obtener_respuesta():
 def corregir_respuesta(r, correcta):
     return r == correcta
 
-def mostrar_resultados(aciertos, total):
+def mostrar_resultados(aciertos, total, tiempo_total):
     porcentaje = (aciertos / total) * 100
     print(f"Aciertos: {aciertos}/{total}")
     print(f"Porcentaje: {porcentaje:.2f}%")
+    print(f"Tiempo total: {tiempo_total:.2f} segundos")
 
     if porcentaje >= 80:
-        print("¡Muy bien!")
+        print("¡Muy bien!\n")
     elif porcentaje >= 50:
-        print("Bien, pero puedes mejorar.")
+        print("Bien, pero puedes mejorar.\n")
     else:
-        print("Necesitas practicar.")
+        print("Necesitas practicar.\n")
 
 def empezar_cuestionario():
-    preguntas = cargar_preguntas()
+    
     aciertos = 0
+    archivo_preguntas, archivo_ranking, tema = elegir_tema()
+    preguntas = cargar_preguntas(archivo_preguntas)
+    inicio = time.time()
     for pregunta in preguntas:
         mostrar_pregunta(pregunta) 
-
+        print("")
         respuesta = obtener_respuesta()
-
+        print("")
         resultado = corregir_respuesta(respuesta, pregunta["respuesta_correcta"])
         if resultado:
+            print("✓ ¡Respuesta correcta!\n")
             aciertos+=1
-            
-    mostrar_resultados(aciertos,len(preguntas))
+        else:
+            print(f"✗ Respuesta incorrecta. La respuesta correcta era {pregunta["respuesta_correcta"]} \n")
+
+    
+    fin = time.time()
+    tiempo_total = fin - inicio
+    mostrar_resultados(aciertos,len(preguntas), tiempo_total)
+    porcentaje = (aciertos / len(preguntas)) * 100
+    nombre = input("Introduce tu nombre para guardar tu puntuación: ")
+    entrada = {
+        "nombre": nombre,
+        "aciertos": aciertos,
+        "porcentaje": porcentaje,
+        "tiempo": tiempo_total
+    }
+    if os.path.exists(archivo_ranking) and os.path.getsize(archivo_ranking) > 0:
+        with open(archivo_ranking, "r") as archivo:
+            ranking = json.load(archivo)
+    else:
+        ranking = []
+
+    ranking.append(entrada)
+    ranking.sort(key=lambda x: (-x["aciertos"], x["tiempo"]))
+
+
+    with open(archivo_ranking, "w") as archivo:
+        json.dump(ranking, archivo, indent=4)
+
+
     
 
 
 while True:
     print("""
-        ----- INVENTARIO DEL MERCADER ------
+        --------- MENU ----------
           1. Empezar cuestionario
           2. Ranking
           3. Salir
     """)
-    opcion = int(input("Escoge una opcion: "))
+    # se añade excepcion para evitar que el programa termine cuando se ingresa un texto o continue al ingresar una opcion que no esta en el menu
+    try:
+        # pedir opción
+        opcion = int(input("Escoge una opcion: "))
+        # revisa si la opcion que introduce el usuario esta en el menu
+        if opcion not in [1,2,3]:
+                # avisar que opcion no se encuentra en el menu
+                print("Opción fuera del menú.")
+                continue
+        
+    except ValueError:
+        # avisar del error
+        print("Opción inválida. Introduce un número.")
+        continue
+    
     match opcion:
+        # primera opcion del menu, ejecuta la funcion del cuestionario que inicia el test y guarda los resultados finales
         case 1:
             empezar_cuestionario()
 
+        # segunda opcion del menu, muestra el ranking por tema guardado en el archivo json, ordenada por aciertos y tiempo
         case 2:
-            print("Este es el ranking actual")
+            archivo_preguntas, archivo_ranking, tema = elegir_tema()
 
+            # cargar ranking del tema
+            if os.path.exists(archivo_ranking) and os.path.getsize(archivo_ranking) > 0:
+                with open(archivo_ranking, "r") as archivo:
+                    ranking = json.load(archivo)
+            else:
+                ranking = []
+
+            # mostrar ranking
+            if ranking == []:
+                print("Este tema todavía no tiene jugadores en el ranking.")
+            else:
+                print(f"----- RANKING {tema} -----\n")
+                for entrada in ranking:
+                    print(f"{entrada['nombre']} - {entrada['aciertos']} aciertos - {entrada['porcentaje']:.2f}% - {entrada['tiempo']:.2f} segundos")
+                        
+
+
+        # tercera opcion del menu, se cierra el programa
         case 3:
             print("Adios")
             break
