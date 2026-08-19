@@ -1,0 +1,52 @@
+[
+    {
+        "pregunta": "¿Qué juego ganó el premio GOTY en The Game Awards 2015?",
+        "opciones": ["A. Bloodborne", "B. The Witcher 3: Wild Hunt", "C. Metal Gear Solid V", "D. Fallout 4"],
+        "respuesta_correcta": "B"
+    },
+    {
+        "pregunta": "¿En qué año se lanzó el primer Dark Souls?",
+        "opciones": ["A. 2009", "B. 2010", "C. 2011", "D. 2012"],
+        "respuesta_correcta": "C"
+    },
+    {
+        "pregunta": "¿Qué estudio desarrolló el juego Hollow Knight?",
+        "opciones": ["A. Supergiant Games", "B. Team Cherry", "C. Motion Twin", "D. Yacht Club Games"],
+        "respuesta_correcta": "B"
+    },
+    {
+        "pregunta": "¿Cuál de estos juegos pertenece al género immersive sim?",
+        "opciones": ["A. Dishonored", "B. Celeste", "C. Hades", "D. Monster Hunter World"],
+        "respuesta_correcta": "A"
+    },
+    {
+        "pregunta": "¿Qué juego introdujo por primera vez el sistema Nemesis?",
+        "opciones": ["A. Shadow of War", "B. Assassin’s Creed Origins", "C. Shadow of Mordor", "D. Dragon Age Inquisition"],
+        "respuesta_correcta": "C"
+    },
+    {
+        "pregunta": "¿Cuál de estos títulos fue desarrollado por Larian Studios?",
+        "opciones": ["A. Divinity: Original Sin 2", "B. Dragon’s Dogma", "C. Pillars of Eternity", "D. Baldur’s Gate: Dark Alliance"],
+        "respuesta_correcta": "A"
+    },
+    {
+        "pregunta": "¿Qué juego popularizó el género battle royale en 2017?",
+        "opciones": ["A. Fortnite", "B. PUBG", "C. Apex Legends", "D. Warzone"],
+        "respuesta_correcta": "B"
+    },
+    {
+        "pregunta": "¿Cuál de estos juegos utiliza un sistema de combate basado en parries y postura?",
+        "opciones": ["A. Sekiro: Shadows Die Twice", "B. Elden Ring", "C. Nioh 2", "D. Ghost of Tsushima"],
+        "respuesta_correcta": "A"
+    },
+    {
+        "pregunta": "¿Qué título indie de 2016 se caracteriza por su narrativa ambiental y exploración minimalista?",
+        "opciones": ["A. Inside", "B. Hyper Light Drifter", "C. Firewatch", "D. ABZÛ"],
+        "respuesta_correcta": "A"
+    },
+    {
+        "pregunta": "¿Qué juego de mundo abierto de 2022 permite combinar objetos para crear armas y herramientas?",
+        "opciones": ["A. Elden Ring", "B. Xenoblade Chronicles 3", "C. Horizon Forbidden West", "D. The Legend of Zelda: Tears of the Kingdom"],
+        "respuesta_correcta": "D"
+    }
+]
