@@ -1,0 +1,14 @@
+[
+    {
+        "nombre": "alejandro",
+        "aciertos": 10,
+        "porcentaje": 100.0,
+        "tiempo": 26.013224363327026
+    },
+    {
+        "nombre": "jose",
+        "aciertos": 1,
+        "porcentaje": 10.0,
+        "tiempo": 92.5400161743164
+    }
+]

@@ -30,11 +30,18 @@ def mostrar_pregunta(p):
     for opcion in p["opciones"]:
         print(opcion)
 
-def obtener_respuesta():
+def obtener_respuesta(tiempo_limite):
+    inicio = time.time()
     while True:
         r = input("Tu respuesta: ").upper()
+        fin = time.time()
+
+        if fin - inicio > tiempo_limite:
+            return "TIEMPO_AGOTADO"
+        
         if r in ["A", "B", "C", "D"]:
             return r
+        
         print("Respuesta inválida.")
 
 def corregir_respuesta(r, correcta):
@@ -57,14 +64,19 @@ def empezar_cuestionario():
     
     aciertos = 0
     archivo_preguntas, archivo_ranking, tema = elegir_tema()
+    print("Tienes 10 segundos para responder cada pregunta")
     preguntas = cargar_preguntas(archivo_preguntas)
     inicio = time.time()
     for pregunta in preguntas:
         mostrar_pregunta(pregunta) 
         print("")
-        respuesta = obtener_respuesta()
-        print("")
-        resultado = corregir_respuesta(respuesta, pregunta["respuesta_correcta"])
+        respuesta = obtener_respuesta(10)
+        if respuesta == "TIEMPO_AGOTADO":
+            print("⏳ Tiempo agotado. La respuesta se considera incorrecta.")
+            resultado = False
+        else:
+            resultado = corregir_respuesta(respuesta, pregunta["respuesta_correcta"])
+        
         if resultado:
             print("✓ ¡Respuesta correcta!\n")
             aciertos+=1
