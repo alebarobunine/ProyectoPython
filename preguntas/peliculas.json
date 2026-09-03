@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [
         {
             "pregunta": "¿Qué película ganó el Óscar a Mejor Película en 2020?",
@@ -49,4 +50,57 @@
             "opciones": ["A. Dune", "B. Dune: Part Two", "C. Dune: Awakening", "D. Dune: The Sisterhood"],
             "respuesta_correcta": "B"
         }
+=======
+[
+        {
+            "pregunta": "¿Qué película ganó el Óscar a Mejor Película en 2020?",
+            "opciones": ["A. Joker", "B. 1917", "C. Parasitos", "D. Jojo Rabbit"],
+            "respuesta_correcta": "C"
+        },
+        {
+            "pregunta": "¿Qué película del universo Marvel introdujo por primera vez al personaje Shang-Chi?",
+            "opciones": ["A. Eternals", "B. Shang-Chi y la Leyenda de los Diez Anillos", "C. Black Widow", "D. Doctor Strange 2"],
+            "respuesta_correcta": "B"
+        },
+        {
+            "pregunta": "¿Qué película animada ganó el Óscar en 2022?",
+            "opciones": ["A. Encanto", "B. Luca", "C. Soul", "D. Turning Red"],
+            "respuesta_correcta": "A"
+        },
+        {
+            "pregunta": "¿Qué película de Christopher Nolan se estrenó en 2023?",
+            "opciones": ["A. Tenet", "B. Dunkerke", "C. Interstellar", "D. Oppenheimer"],
+            "respuesta_correcta": "D"
+        },
+        {
+            "pregunta": "¿Cuál fue la película más taquillera de 2021?",
+            "opciones": ["A. Spider-Man: No Way Home", "B. Dune", "C. No Time To Die", "D. Black Widow"],
+            "respuesta_correcta": "A"
+        },
+        {
+            "pregunta": "¿Qué película de terror de 2018 revitalizó la saga Halloween?",
+            "opciones": ["A. Halloween Kills", "B. Halloween Ends", "C. Halloween", "D. La Noche de Halloween"],
+            "respuesta_correcta": "C"
+        },
+        {
+            "pregunta": "¿Qué película protagonizada por Lady Gaga se estrenó en 2018?",
+            "opciones": ["A. House of Gucci", "B. A Star Is Born", "C. Joker", "D. The Favourite"],
+            "respuesta_correcta": "B"
+        },
+        {
+            "pregunta": "¿Qué película ganó el Óscar a Mejor Película en 2023?",
+            "opciones": ["A. Elvis", "B. Avatar: The Way of Water", "C. Todo a la vez en todas partes", "D. Top Gun: Maverick"],
+            "respuesta_correcta": "C"
+        },
+        {
+            "pregunta": "¿Qué película de animación de 2023 se convirtió en un éxito mundial?",
+            "opciones": ["A. Elemental", "B. Spider-Man: Across the Spider-Verse", "C. Wish", "D. Trolls 3"],
+            "respuesta_correcta": "B"
+        },
+        {
+            "pregunta": "¿Qué película de Denis Villeneuve adapta la segunda parte de la novela “Dune”?",
+            "opciones": ["A. Dune", "B. Dune: Part Two", "C. Dune: Awakening", "D. Dune: The Sisterhood"],
+            "respuesta_correcta": "B"
+        }
+>>>>>>> 29fe514ce431deb6428f5c08c8e78804e814ce4a
     ]

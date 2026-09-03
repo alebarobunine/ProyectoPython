@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [
     {
         "nombre": "alejandro",
@@ -11,4 +12,13 @@
         "porcentaje": 10.0,
         "tiempo": 92.5400161743164
     }
+=======
+[
+    {
+        "nombre": "alejandro",
+        "aciertos": 10,
+        "porcentaje": 100.0,
+        "tiempo": 26.013224363327026
+    }
+>>>>>>> 29fe514ce431deb6428f5c08c8e78804e814ce4a
 ]
