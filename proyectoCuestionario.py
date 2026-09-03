@@ -31,11 +31,13 @@ def mostrar_pregunta(p):
         print(opcion)
 
 def obtener_respuesta(tiempo_limite):
+    #Inicia el contador para responder la pregunta
     inicio = time.time()
     while True:
         r = input("Tu respuesta: ").upper()
         fin = time.time()
 
+        # Si el tiempo iguala al tiempo_limite que sera 10 en la variable que le damos en la funcion luego, la respuesta falla
         if fin - inicio > tiempo_limite:
             return "TIEMPO_AGOTADO"
         
@@ -60,12 +62,15 @@ def mostrar_resultados(aciertos, total, tiempo_total):
     else:
         print("Necesitas practicar.\n")
 
+#Funcion que empieza el cuestionario
 def empezar_cuestionario():
     
     aciertos = 0
     archivo_preguntas, archivo_ranking, tema = elegir_tema()
     print("Tienes 10 segundos para responder cada pregunta")
     preguntas = cargar_preguntas(archivo_preguntas)
+
+    # Inicio del tiempo para saber cuanto tarda en contestar todo el cuestionario
     inicio = time.time()
     for pregunta in preguntas:
         mostrar_pregunta(pregunta) 
@@ -83,7 +88,7 @@ def empezar_cuestionario():
         else:
             print(f"✗ Respuesta incorrecta. La respuesta correcta era {pregunta["respuesta_correcta"]} \n")
 
-    
+    #Finaliza el tiempo de respuesta del cuestionario
     fin = time.time()
     tiempo_total = fin - inicio
     mostrar_resultados(aciertos,len(preguntas), tiempo_total)
